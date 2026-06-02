@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  font-family: 'Manrope', sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+body {
+  background: #f8f9ff;
+  color: #0b1c30;
+}
+@media (max-width: 768px) {
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+}

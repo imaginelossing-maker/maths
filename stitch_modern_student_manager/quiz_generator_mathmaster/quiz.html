@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MathMaster - Quiz &amp; Test Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .math-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1e40af",
+                        "outline-variant": "#c4c5d5",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#173bab",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#9cbbff",
+                        "on-primary-fixed": "#001453",
+                        "secondary": "#006c4a",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "error-container": "#ffdad6",
+                        "outline": "#757684",
+                        "on-secondary-fixed": "#002114",
+                        "on-secondary-fixed-variant": "#005137",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#00714e",
+                        "secondary-container": "#82f5c1",
+                        "tertiary-container": "#00489e",
+                        "secondary-fixed": "#85f8c4",
+                        "on-surface-variant": "#444653",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#a8b8ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "primary": "#00288e",
+                        "surface-container": "#e5eeff",
+                        "surface-tint": "#3755c3",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#003272",
+                        "tertiary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#68dba9",
+                        "on-tertiary-fixed": "#001a42",
+                        "inverse-primary": "#b8c4ff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-sm": ["Space Grotesk"],
+                        "math-display": ["Space Grotesk"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "math-display": ["20px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">MathMaster</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors" data-icon="search">search</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary">
+<img alt="Teacher Portrait" class="w-full h-full object-cover" data-alt="A professional studio portrait of a friendly Middle Eastern male educator in his late 30s wearing a clean-cut navy blazer and glasses. The background is a soft-focus modern library with clean white and blue tones. The lighting is bright and professional, creating an authoritative yet approachable persona for a mathematics department head." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0seUdKEt-igVh2mD6LolNgJiKJrqbUM0YBD9fS-Vt8OEGIgAX6PfkKOma1vlQw4LGIKRASCrSZvHR98YaHy9v7kiRBf6jbU9MYB-FMldH_xzfAzXUAiy2k793W1r5VP1w_XiGRQEQrWvMWyV6VuXV9Yv1D18vLp1sPeV_HXxIGyIwLnoRfcCg-OTYbe5TRAoWtp8pZ_9zyfoQFDnaJnDclZlvz-__ozZDjZ6dhrX2LHl-VwmIQWKaJi12ZX6A1vDs2C-SQZKMmw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-24 px-gutter max-w-container-max mx-auto">
+<nav class="hidden md:flex flex-wrap gap-3 mb-8">
+<a data-nav-page href="../index.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Home</a>
+<a data-nav-page href="../dashboard_mathmaster/dashboard.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Dashboard</a>
+<a data-nav-page href="../performance_analytics_mathmaster/analytics.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Analytics</a>
+<a data-nav-page href="quiz.html" class="rounded-full px-4 py-2 bg-primary-container text-on-primary-container">Quiz</a>
+<a data-nav-page href="../student_management_mathmaster/students.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Students</a>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Generator Controls -->
+<section class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+                        Quiz Generator
+                    </h2>
+<!-- Topic Selection -->
+<div class="mb-6">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2 block">Select Topic</label>
+<div class="grid grid-cols-1 gap-2">
+<button class="flex items-center justify-between p-3 rounded-lg border border-primary bg-primary-container text-white transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="functions">functions</span>
+<span class="font-body-md">Algebra</span>
+</div>
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="square_foot">square_foot</span>
+<span class="font-body-md">Geometry</span>
+</div>
+</button>
+<button class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md">Statistics</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Difficulty Level -->
+<div class="mb-6">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2 block">Difficulty Level</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg border border-outline-variant font-label-sm text-label-sm hover:bg-surface-container-low">BEGINNER</button>
+<button class="flex-1 py-2 rounded-lg border-2 border-primary bg-primary text-white font-label-sm text-label-sm">INTERMEDIATE</button>
+<button class="flex-1 py-2 rounded-lg border border-outline-variant font-label-sm text-label-sm hover:bg-surface-container-low">ADVANCED</button>
+</div>
+</div>
+<!-- Question Count -->
+<div class="mb-8">
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Question Count</label>
+<span class="font-math-display text-primary font-bold">15</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" max="50" min="5" type="range" value="15"/>
+<div class="flex justify-between mt-2 text-[10px] text-outline font-label-sm">
+<span>5 Qs</span>
+<span>50 Qs</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                        Generate Fresh Quiz
+                    </button>
+</div>
+<!-- Action Hub -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant border-dashed flex flex-col gap-3">
+<button class="w-full border border-primary text-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-primary-container hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="library_add">library_add</span>
+                        Save to Library
+                    </button>
+<button class="w-full bg-secondary text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+                        Assign to Class
+                    </button>
+</div>
+</section>
+<!-- Right Column: Quiz Preview -->
+<section class="lg:col-span-8">
+<div class="bg-white min-h-[800px] rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<!-- Preview Header -->
+<div class="bg-surface-container-highest p-6 border-b border-outline-variant flex justify-between items-center">
+<div>
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded mb-2 inline-block tracking-widest">PREVIEW MODE</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">JSS2 Algebra: Linear Equations</h3>
+<p class="text-on-surface-variant text-sm">Estimated Time: 45 Minutes | Marks: 30</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 bg-white rounded-lg border border-outline-variant hover:bg-surface-container-low material-symbols-outlined" data-icon="print">print</button>
+<button class="p-2 bg-white rounded-lg border border-outline-variant hover:bg-surface-container-low material-symbols-outlined" data-icon="download">download</button>
+</div>
+</div>
+<!-- Quiz Content Container -->
+<div class="p-8 flex flex-col gap-10 overflow-y-auto">
+<!-- Question 1 -->
+<div class="group relative">
+<div class="flex justify-between items-start mb-4">
+<span class="font-math-display text-primary font-bold">Question 01</span>
+<span class="text-xs font-label-sm text-outline">2 MARKS</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-6">Solve for <span class="italic">x</span> in the following equation:</p>
+<div class="bg-surface-container-low border-2 border-dashed border-primary/20 p-6 rounded-xl flex justify-center items-center mb-6">
+<span class="font-math-display text-math-display text-primary">3(x - 4) + 2x = 8</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="text-left p-4 rounded-lg border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs">A</span>
+<span class="font-body-md">x = 4</span>
+</button>
+<button class="text-left p-4 rounded-lg border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs">B</span>
+<span class="font-body-md">x = 12</span>
+</button>
+<button class="text-left p-4 rounded-lg border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs">C</span>
+<span class="font-body-md">x = 2</span>
+</button>
+<button class="text-left p-4 rounded-lg border border-outline-variant hover:border-primary hover:bg-surface-container-low transition-all flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs">D</span>
+<span class="font-body-md">x = 0</span>
+</button>
+</div>
+</div>
+<hr class="border-outline-variant"/>
+<!-- Question 2 with Diagram -->
+<div class="group relative">
+<div class="flex justify-between items-start mb-4">
+<span class="font-math-display text-primary font-bold">Question 02</span>
+<span class="text-xs font-label-sm text-outline">5 MARKS</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-6">Given the geometric representation below, determine the area of the shaded region if the radius of the circle is 7cm.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-6">
+<div class="bg-surface-container-low rounded-xl aspect-square overflow-hidden border border-outline-variant relative">
+<img alt="Geometry Diagram" class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="A clean, technical mathematical diagram showing a white circle inscribed within a light grey square. The shaded region is between the circle and the square corners, rendered in a soft blue-grey. The lines are crisp, black, and professional, mimicking a high-end academic textbook illustration with clear radius markers. The aesthetic is clinical and precise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwUNT6jWs8QgWfe8f4BAOjmiThkItZlVEhmSHLUAMadqqE_14PkbdShb4lFQkyiXmPMd5vXTziBQDKhtHsBzdbQJ9fXVZpAhOdgHszIb5nsbwLF_SrWHIspIFXw0TGvX2NIGZZz9EmHvz0U78mCNCDJX6E6SX3gL4kL2JGX2zprQGEFdHRcldlFNRnuzZrK3F47ebQrfFBoUu9o30U74qu9WvUndqHBwfDLDL2R87ZKjtPjDNFNNmGXtDdIe1XFQGyRHUzosgXvQ"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="text-[10px] bg-white px-2 py-1 border border-outline-variant rounded font-label-sm">r = 7cm</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-white border border-outline-variant rounded-lg">
+<p class="text-sm text-on-surface-variant italic mb-2">Hint: Use π = 22/7</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border-2 border-outline"></div>
+<span class="font-body-md text-sm">42 cm²</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border-2 border-outline"></div>
+<span class="font-body-md text-sm">154 cm²</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border-2 border-outline"></div>
+<span class="font-body-md text-sm">196 cm²</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Preview State -->
+<div class="flex justify-center py-4">
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+                                View 13 More Questions
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe px-base bg-surface border-t border-outline-variant md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150" data-nav-page href="../dashboard_mathmaster/dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150" data-nav-page href="../student_management_mathmaster/students.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-150" data-nav-page href="quiz.html">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-sm text-label-sm">Resources</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150" data-nav-page href="../performance_analytics_mathmaster/analytics.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-sm text-label-sm">Planning</span>
+</a>
+</nav>
+<script src="../nav.js"></script>
+<script>
+        // Simple micro-interaction for generating state
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.innerText.includes('Generate')) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Computing...';
+                    this.style.opacity = '0.7';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.opacity = '1';
+                    }, 1200);
+                }
+            });
+        });
+    </script>
+</body></html>

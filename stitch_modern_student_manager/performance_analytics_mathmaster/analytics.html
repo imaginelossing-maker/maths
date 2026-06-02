@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MathMaster Performance Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1e40af",
+                        "outline-variant": "#c4c5d5",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#173bab",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#9cbbff",
+                        "on-primary-fixed": "#001453",
+                        "secondary": "#006c4a",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "error-container": "#ffdad6",
+                        "outline": "#757684",
+                        "on-secondary-fixed": "#002114",
+                        "on-secondary-fixed-variant": "#005137",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#00714e",
+                        "secondary-container": "#82f5c1",
+                        "tertiary-container": "#00489e",
+                        "secondary-fixed": "#85f8c4",
+                        "on-surface-variant": "#444653",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#a8b8ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "primary": "#00288e",
+                        "surface-container": "#e5eeff",
+                        "surface-tint": "#3755c3",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#003272",
+                        "tertiary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#68dba9",
+                        "on-tertiary-fixed": "#001a42",
+                        "inverse-primary": "#b8c4ff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-sm": ["Space Grotesk"],
+                        "math-display": ["Space Grotesk"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "math-display": ["20px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">MathMaster</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<span class="text-primary font-bold cursor-pointer">Analytics</span>
+<span class="text-on-surface-variant hover:text-primary cursor-pointer transition-colors">Curriculum</span>
+<span class="text-on-surface-variant hover:text-primary cursor-pointer transition-colors">Reports</span>
+</div>
+<img alt="Teacher Portrait" class="w-10 h-10 rounded-full border-2 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIY6ax_a1ypczUThFJuyXMA-coQG7s7HyOpCOhAPst0lSEJhGXGsyqEyRvCkfpUseDTFSl-ZlgEuOp7U0kO2SSDL0y99KdS92hMijGIb1wYCDAYDgeM9tC0b6DTcyPqG3EPe8moA8qnuEM7iLVUDS6BswHsEOGfxKh2IajH26T3aPwC4xGJGcxUjVpqVPHgwenC-i2gY4EpL8GCB6b_qD2TrZVZWR9JrVqMikGRMKaTJUqS7f_fIsL415xILM01WdHJy2t8K_wVg"/>
+</div>
+</header>
+<main class="pt-24 px-gutter max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Performance Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">JSS Mathematics Dept. • Term 2 Overview</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-primary text-primary rounded-xl font-label-sm text-label-sm hover:bg-surface-container-low transition-all">
+                    EXPORT DATA
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl font-label-sm text-label-sm hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    LAST 30 DAYS
+                </button>
+</div>
+</div>
+<nav class="hidden md:flex flex-wrap gap-3 mb-8">
+<a data-nav-page href="../index.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Home</a>
+<a data-nav-page href="../dashboard_mathmaster/dashboard.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Dashboard</a>
+<a data-nav-page href="analytics.html" class="rounded-full px-4 py-2 bg-primary-container text-on-primary-container">Analytics</a>
+<a data-nav-page href="../quiz_generator_mathmaster/quiz.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Quiz</a>
+<a data-nav-page href="../student_management_mathmaster/students.html" class="rounded-full px-4 py-2 text-on-surface-variant hover:text-primary transition">Students</a>
+</nav>
+<!-- Bento Grid Layout -->
+<div class="bento-grid">
+<!-- Insight Highlights (Top Left) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-white p-6 rounded-xl border border-outline-variant card-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Top Performing Topic</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Algebraic Expressions</h3>
+<div class="flex items-center gap-2">
+<span class="font-math-display text-math-display text-primary">88.4%</span>
+<span class="font-label-sm text-label-sm text-secondary">+4.2% from last week</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 88%;"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant card-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-error uppercase tracking-widest">Need Review</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Fractions &amp; Decimals</h3>
+<div class="flex items-center gap-2">
+<span class="font-math-display text-math-display text-error">62.1%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Class average below target</span>
+</div>
+<div class="mt-4 flex gap-2 overflow-x-auto pb-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-primary">Assign Quiz</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-primary">New Resources</span>
+</div>
+</div>
+</div>
+<!-- Topic Performance Analysis Chart (Top Right) -->
+<div class="col-span-12 lg:col-span-8 bg-white p-6 rounded-xl border border-outline-variant card-shadow flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-headline-md text-on-surface">Topic Performance Analysis</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Current Term</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Avg. Target</span>
+</div>
+</div>
+</div>
+<div class="flex-grow flex items-end justify-around gap-4 min-h-[200px]">
+<!-- Chart Bars -->
+<div class="flex flex-col items-center w-full max-w-[60px] gap-2">
+<div class="w-full flex items-end justify-center gap-1 h-40">
+<div class="w-full bg-primary rounded-t-lg transition-all hover:opacity-80" style="height: 92%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-center">Algebra</span>
+</div>
+<div class="flex flex-col items-center w-full max-w-[60px] gap-2">
+<div class="w-full flex items-end justify-center gap-1 h-40">
+<div class="w-full bg-primary rounded-t-lg transition-all hover:opacity-80" style="height: 78%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-center">Geometry</span>
+</div>
+<div class="flex flex-col items-center w-full max-w-[60px] gap-2">
+<div class="w-full flex items-end justify-center gap-1 h-40">
+<div class="w-full bg-primary rounded-t-lg transition-all hover:opacity-80" style="height: 65%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-center">Fractions</span>
+</div>
+<div class="flex flex-col items-center w-full max-w-[60px] gap-2">
+<div class="w-full flex items-end justify-center gap-1 h-40">
+<div class="w-full bg-primary rounded-t-lg transition-all hover:opacity-80" style="height: 84%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-center">Statistics</span>
+</div>
+<div class="flex flex-col items-center w-full max-w-[60px] gap-2">
+<div class="w-full flex items-end justify-center gap-1 h-40">
+<div class="w-full bg-primary rounded-t-lg transition-all hover:opacity-80" style="height: 72%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-center">Ratios</span>
+</div>
+</div>
+</div>
+<!-- Grade Distribution Histogram (Bottom Left) -->
+<div class="col-span-12 lg:col-span-7 bg-white p-6 rounded-xl border border-outline-variant card-shadow">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Grade Distribution</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">Class 3B (42 Students)</span>
+</div>
+<div class="flex items-end gap-1 h-48 border-b border-outline-variant pb-1">
+<div class="flex-grow bg-surface-container-highest transition-all hover:bg-primary-container group relative" style="height: 15%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">2 Students</div>
+</div>
+<div class="flex-grow bg-surface-container-highest transition-all hover:bg-primary-container group relative" style="height: 35%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">5 Students</div>
+</div>
+<div class="flex-grow bg-primary transition-all hover:opacity-90 group relative" style="height: 85%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">18 Students</div>
+</div>
+<div class="flex-grow bg-primary transition-all hover:opacity-90 group relative" style="height: 60%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">12 Students</div>
+</div>
+<div class="flex-grow bg-surface-container-highest transition-all hover:bg-primary-container group relative" style="height: 25%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">5 Students</div>
+</div>
+</div>
+<div class="flex justify-between mt-2 px-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>0-20</span>
+<span>21-40</span>
+<span>41-60</span>
+<span>61-80</span>
+<span>81-100</span>
+</div>
+</div>
+<!-- Weekly Math Challenge Leaderboard (Bottom Right) -->
+<div class="col-span-12 lg:col-span-5 bg-white p-6 rounded-xl border border-outline-variant card-shadow">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Challenge</h3>
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container rounded font-label-sm text-label-sm">LIVE</span>
+</div>
+<div class="space-y-4">
+<!-- Rank 1 -->
+<div class="flex items-center gap-4 p-3 bg-surface rounded-xl border-l-4 border-secondary">
+<span class="font-math-display text-math-display text-secondary w-6">1</span>
+<img alt="Student Profile" class="w-10 h-10 rounded-full bg-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6KvbnrNih9l1rdWuDMqxCXoEDA4sS6DFksImTBJNgKhHkhs5jWB6sgdEvsE5IYxC1u8is9-QY2x-7RbjmWMOpeicfEWURY-VT5UKug6GWD72xdBvgcvj6ke_Gv6LeP_44dGQxMIV8YaBXJlys888PrVGTXVqf64j5qIQp0mtsj8vD5kzAM98V6MH4JtiN8-GBzORxxABrKRnPe8DRIfi0SMYdw7_F-FTHT0VzPraz4J4T0bx-fZ9KJGQibnY5_OAbIyaifGkFTg"/>
+<div class="flex-grow">
+<p class="font-body-md text-body-md font-bold">Liam Peterson</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">1,240 pts • 12m solve time</p>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<!-- Rank 2 -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors">
+<span class="font-math-display text-math-display text-on-surface-variant w-6">2</span>
+<img alt="Student Profile" class="w-10 h-10 rounded-full bg-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCweSi8mB9PxMA8vRD5hJdbPNIayRDe3s3TwkbX4r6Pf1zRg4QO7qdVUN9Ac4t8IEFpSOpVvbXI-1_ZzLAWFtGUVdF_9yeY25QvqI4Q4-SNSauImiFENVo_nc0lqEFNHVSCBUEXnWOU1JloPyGHW4lLARItUZMIUySD2s4OmM0DlgMOEoupiL79T8dg_nPuEcq6AjifXl_q2EfAOjfmun-dYgcbJFOvLvV8TNvzqNMJVrPBe9bBU0rUief_i-cGirjwprLD0U_BfQ"/>
+<div class="flex-grow">
+<p class="font-body-md text-body-md">Sarah Jenkins</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">1,195 pts • 15m solve time</p>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors">
+<span class="font-math-display text-math-display text-on-surface-variant w-6">3</span>
+<img alt="Student Profile" class="w-10 h-10 rounded-full bg-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH3cUEkkl6pxYTDRs1e9oEprRo4NbREAka95xW_PUTqh0sACgXlWIeXxYXDJs08VuV8CjNC3H4ycQfFuQFOjogu5RIepU5uOjiG0i-MG7hL4pQtWxlKjcxOSj2MDO-Kb9tlv4bId9YEU6Gr4puD5NVEAv9EjImXWA45y4obSbMbNz4LOR3neb2cPQILLD4wkMpGdV6im274NpvdMaGEu0a7Br3_AIsM3Y83OlqxYPsZMMCy1OCPZGB1HD9niSM2vu2U8niidZhPg"/>
+<div class="flex-grow">
+<p class="font-body-md text-body-md">David Oguns</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">1,150 pts • 14m solve time</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 text-primary font-bold font-label-sm text-label-sm hover:underline">VIEW FULL LEADERBOARD</button>
+</div>
+</div>
+<!-- Specialized Math Block -->
+<div class="mt-12 p-8 bg-surface-container-low rounded-2xl border-2 border-dashed border-primary/30 flex flex-col items-center text-center">
+<h4 class="font-label-sm text-label-sm text-primary mb-4 tracking-[0.2em] uppercase">Teacher Equation Preview</h4>
+<div class="font-math-display text-math-display text-primary mb-4">
+                \( f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n \)
+            </div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Upcoming topic: Taylor Series (Advanced Module). 82% of students meet prerequisites based on current Algebra performance.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe px-base bg-surface border-t border-outline-variant md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150" data-nav-page href="../dashboard_mathmaster/dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150" data-nav-page href="../student_management_mathmaster/students.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-150" data-nav-page href="analytics.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150" data-nav-page href="../quiz_generator_mathmaster/quiz.html">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm">Planning</span>
+</a>
+</nav>
+<script src="../nav.js"></script>
+<!-- Visual Polish: Geometric Background Elements -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none opacity-40">
+<div class="absolute -top-[10%] -left-[5%] w-[400px] h-[400px] rounded-full bg-primary/5 blur-3xl"></div>
+<div class="absolute top-[60%] -right-[10%] w-[500px] h-[500px] rounded-full bg-secondary/5 blur-3xl"></div>
+</div>
+</body></html>
